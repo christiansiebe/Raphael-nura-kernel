@@ -69,6 +69,8 @@ jobs:
 
       - name: Debian-Paket .deb bauen
         run: bash ci/build-deb.sh
+        env:
+          REL: ${{ env.KREL }}
 
       - name: Artefakte hochladen
         if: always()
