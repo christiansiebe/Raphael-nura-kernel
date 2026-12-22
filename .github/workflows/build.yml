@@ -38,7 +38,8 @@ jobs:
       - name: Toolchain installieren
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc-12-aarch64-linux-gnu make flex bison bc cpio kmod libssl-dev libelf-dev device-tree-compiler dpkg-dev
+          sudo apt-get install -y gcc-aarch64-linux-gnu gcc-12-aarch64-linux-gnu binutils-aarch64-linux-gnu make flex bison bc cpio kmod libssl-dev libelf-dev device-tree-compiler dpkg-dev
+          command -v aarch64-linux-gnu-gcc || sudo ln -sf /usr/bin/aarch64-linux-gnu-gcc-12 /usr/bin/aarch64-linux-gnu-gcc
           aarch64-linux-gnu-gcc --version | head -1
 
       - name: Nura-Quelle klonen
